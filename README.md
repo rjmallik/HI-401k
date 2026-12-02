@@ -52,6 +52,63 @@ Open this URL in your browser.
 
 ------------------------------------------------------------
 
+## API
+
+- `GET /api/health` — returns `{"ok": true}` (uptime check).
+- `GET /api/contribution` — current contribution settings, snapshot, and
+  projection assumptions (retirement age 65, 5% annual return).
+- `POST /api/contribution` — save a contribution selection
+  (`contributionType`: `"percent"` | `"dollar"`, `contributionValue`).
+  Percent must be 0–50, dollar must be 0–5000 per paycheck. Optional
+  snapshot fields (`age`, `salary`, `ytdContribution`, `currentBalance`,
+  `payPeriodsPerYear`) update only when they are valid numbers; invalid
+  ones are ignored.
+
+By default the frontend talks to `http://localhost:4000`. Point it at a
+different backend with:
+
+```sh
+VITE_API_BASE=http://localhost:4000 npm run dev
+```
+
+------------------------------------------------------------
+
+## Tests
+
+Backend tests use Node's built-in runner (no extra dependencies):
+
+```sh
+cd backend
+npm test
+```
+
+They start the server on an ephemeral port and exercise the API over
+HTTP, plus unit-test the projection math in
+`frontend/src/projection.js` against hardcoded expected values.
+
+Frontend checks:
+
+```sh
+cd frontend
+npm run build
+npm run lint
+```
+
+------------------------------------------------------------
+
+## Honest limits
+
+- All data is mock, not real accounts: one hardcoded user
+  (`mock-user-123`) with made-up salary, balance, and YTD numbers.
+- State lives in memory on the backend and resets when the server
+  restarts. There is no database and no authentication.
+- Projections assume a constant salary and a fixed 5% annual return
+  until age 65. They ignore taxes, fees, inflation, employer match,
+  and contribution limits, so treat them as rough illustrations, not
+  financial advice.
+
+------------------------------------------------------------
+
 ## Saving Data
 
 All snapshot and contribution information is stored in an in-memory object on the backend.
