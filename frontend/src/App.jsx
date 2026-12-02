@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
 
-const API_BASE = "http://localhost:4000";
+const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:4000";
 
 function formatCurrency(n, { noCents = false } = {}) {
   if (n == null || Number.isNaN(n)) return "-";
@@ -320,25 +320,9 @@ function App() {
         <div className="section-caption" style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
         <span>You’re currently saving</span>
 
-            <input
-                type="number"
-                min="0"
-                max="50"
-                step="0.1"
-                value={savedPercent}
-                onChange={(e) => setSavedPercent(Number(e.target.value) || 0)}
-                style={{
-                width: "60px",
-                padding: "0.15rem 0.35rem",
-                border: "1px solid #ccc",
-                borderRadius: "6px",
-                fontSize: "0.85rem",
-                fontWeight: 500,
-                textAlign: "center"
-                }}
-            />
+        <strong>{formatPercent(savedPercent)}</strong>
 
-        <span>% of your salary in your 401(k).</span>
+        <span>of your salary in your 401(k).</span>
         </div>
 
 
