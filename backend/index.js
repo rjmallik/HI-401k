@@ -27,6 +27,11 @@ let contributionState = {
 
 // ---- Routes ----
 
+// Health check
+app.get("/api/health", (req, res) => {
+  res.json({ ok: true });
+});
+
 // Get current contribution settings and assumptions
 app.get("/api/contribution", (req, res) => {
   const {
