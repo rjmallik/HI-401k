@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import { pathToFileURL } from "node:url";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -149,6 +150,11 @@ app.post("/api/contribution", (req, res) => {
   return res.json({ ok: true, contributionState });
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend listening on http://localhost:${PORT}`);
-});
+// Exported so tests can start the app on an ephemeral port.
+export { app };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  app.listen(PORT, () => {
+    console.log(`Backend listening on http://localhost:${PORT}`);
+  });
+}

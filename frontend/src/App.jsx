@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { computeProjection } from "./projection.js";
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? "http://localhost:4000";
 
@@ -16,39 +17,8 @@ function formatPercent(p, digits = 1) {
   return `${p.toFixed(digits)}%`;
 }
 
-// Same projection math as backend assumptions
-function computeProjection({
-  age,
-  retirementAge,
-  annualReturn,
-  currentBalance,
-  salary,
-  contributionPercent
-}) {
-  if (
-    age == null ||
-    retirementAge == null ||
-    salary == null ||
-    currentBalance == null
-  ) {
-    return null;
-  }
-
-  const years = retirementAge - age;
-  const r = annualReturn;
-  const yearlyContribution = salary * (contributionPercent / 100);
-
-  if (years <= 0) {
-    // already at or past retirement age
-    return currentBalance + yearlyContribution;
-  }
-
-  const futureBalance = currentBalance * Math.pow(1 + r, years);
-  const annuityFactor = r === 0 ? years : (Math.pow(1 + r, years) - 1) / r;
-  const futureContributions = yearlyContribution * annuityFactor;
-
-  return futureBalance + futureContributions;
-}
+// (Projection math lives in ./projection.js so it can be unit-tested
+// without pulling in React.)
 
 function App() {
   const [loading, setLoading] = useState(true);
